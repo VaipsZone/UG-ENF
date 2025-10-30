@@ -1,0 +1,8 @@
+body {
+    margin-bottom: 0; /* elimina márgenes por defecto */
+    height: 100vh; /* ocupa toda la altura de la ventana */
+    background-image: linear-gradient(to bottom, #272727, #434343);
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* opcional: fija el fondo al hacer scroll */
+    background-size: 100% 100%; /* estira el gradiente a todo el body */
+}
