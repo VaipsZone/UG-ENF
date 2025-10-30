@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> <%= title %> </title>
+  <link rel="stylesheet" href="/edit.css">
+  <%- include("partials/head") %>   
+</head>
+<body>
+    <head>
+        <%- include('partials/navigation') %>
+    </head>
+
+  <main class="container">
+    <h1>Editar medicamento</h1>
+
+    <form class="form">
+
+      <div class="form-row">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre" required>
+      </div>
+
+      <div class="form-row">
+        <label for="clasificacion">Clasificación</label>
+        <input type="text" id="clasificacion" name="clasificacion">
+      </div>
+
+      <div class="form-row">
+        <label for="presentacion">Presentación</label>
+        <input type="text" id="presentacion" name="presentacion">
+      </div>
+
+      <div class="form-row">
+        <label for="sustancia">Sustancia activa</label>
+        <input type="text" id="sustancia" name="sustancia_activa">
+      </div>
+
+      <div class="form-row double">
+        <div>
+          <label for="cantidad">Cantidad</label>
+          <input type="number" id="cantidad" name="cantidad" min="0">
+        </div>
+        <div>
+          <label for="pastillas">No. pastillas</label>
+          <input type="number" id="pastillas" name="no_pastillas" min="0">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="caducidad">Fecha de caducidad</label>
+        <input type="date" id="caducidad" name="caducidad">
+      </div>
+
+      <div class="form-actions">
+        <div class="form-actions">
+            <a href="/inventario" class="btn btn-primary btn-custom-wide">Actualizar</a>
+            <a href="/inventario" class="btn btn-secondary btn-custom-wide">Cancelar</a>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script>
+  
+</body>
+</html>
