@@ -15,10 +15,10 @@ console.log(join(__dirname, 'views'));
 // CONFIGURACIÓN DE EJS
 app.set('view engine', 'ejs');
 app.set('views', join(__dirname, 'views'));
-// ENRUTADOR
-app.use(indexRoutes);
 // Carpeta de archivos estaticos
 app.use(express.static(join(__dirname, 'public')));
+// ENRUTADOR
+app.use(indexRoutes);
 
 app.listen(3000);
 console.log("Server is running on http://localhost:3000");
