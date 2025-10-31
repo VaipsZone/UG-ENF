@@ -1,9 +1,3 @@
-USE estructura_enfermeria;
-
-ALTER DATABASE estructura_enfermeria
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_spanish_ci;
-
 CREATE TABLE IF NOT EXISTS PRODUCTO_MEDICO(
     ProductoID INT AUTO_INCREMENT PRIMARY KEY,
     Nombre VARCHAR(30),
