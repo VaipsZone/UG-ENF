@@ -221,10 +221,3 @@ INSERT INTO ATENCION_PRODUCTO (AtencionID, ProductoID) VALUES
 (11, 7);
 
 
-
-select * from ATENCION_PRODUCTO;
-
-
-
-
-
