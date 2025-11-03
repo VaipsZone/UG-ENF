@@ -67,7 +67,7 @@ COLLATE utf8mb4_spanish_ci;
 
 SHOW TABLES;
 
-CREATE USER 'webclient'@'%' IDENTIFIED BY 'avkM56b0<C6_';
+CREATE USER 'webclient'@'%' IDENTIFIED BY '[PASSWORD]';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`Del_Product` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`EDIT_PRODUCT` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`INS_PRODUCT` TO 'webclient'@'%';
