@@ -84,9 +84,9 @@
                     </div>
                 </div>
 
-                <div class="d-flex justify-content-between">
-                    <button id="btn-add-med" class="btn text-wrap" type="submit">Agregar Producto</button>
-                    <button class="btn btn-danger text-wrap" type="reset">Cancelar</button>
+                <div class="d-flex justify-content-between d-inline-block gap-1">
+                    <button id="btn-add-med" class="btn text-wrap" type="submit" style="font-size: clamp(10px, 15px, 20vh)">Agregar Producto</button>
+                    <button class="btn btn-danger text-wrap" type="reset" style="font-size: clamp(10px, 15px, 20vh)">Cancelar</button>
                 </div>
             </form>
         </div>
@@ -122,7 +122,25 @@
                             <td><%= products[i].Cantidad %></td>
                             <td><%= products[i].No_pastillas %></td>
                             <td><%= products[i].Sede %></td>
-                            <td><div class="d-inline"><%= products[i].Fecha_caducidad.toISOString().split('T')[0] %></div></td>
+                            <!--CONSTRUCCION DE LA TRANSFORMACION DE FECHA SEMAFORO DE COLORES-->
+                            <%
+                                const fecha = products[i].Fecha_caducidad.toISOString().split('T')[0];
+                                const [year, month, day] = fecha.split('-');
+                                const fechaActual = new Date(Date.now());
+                                const fechaP = new Date(year, month - 1, day);
+                                const diff = fechaP - fechaActual ; //Esto lo da en MS JavaScript
+                                const diffMeses = Math.floor(diff / (1000 * 60 * 60 * 24 * 30));
+                                // Esto es para dividir el tiempo de diferencia que esta en mili segundos a meses
+                            %>
+                            <% if (diffMeses > 11) { %>
+                                <td><span class="d-inline badge  text-bg-success" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                            <% } else if (diffMeses >=1) { %>
+                                <td><span class="d-inline badge" style="color: white; background-color: #ffb308; font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                            <% } else { %>
+                                <td><span class="d-inline badge  text-bg-danger" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                            <% } %>
+                            <!-- FIN SEMAFORO DE COLORES CON FECHA.-->
+
                             <td class="d-inline-flex gap-1">
                                 <a class="btn btn-primary btn-sm" href="/editar/<%= products[i].ProductoID %>"><i class="bi bi-pencil-square"></i></a>
                                 <a
