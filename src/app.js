@@ -21,7 +21,6 @@ app.set('views', join(__dirname, 'views'));
 // Carpeta de archivos estaticos
 app.use(express.static(join(__dirname, 'public')));
 //==========================================
-
 // BASE DE DATOS
 app.use(myConnection(mysql, {
     host: process.env.MYSQL_HOST,

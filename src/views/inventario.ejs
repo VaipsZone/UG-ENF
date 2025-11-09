@@ -24,13 +24,7 @@
         <div class="col-12 col-md-3 ms-md-0 pe-0 ps-md-4 mb-md-5">
             <!-- Formulario -->
             <form class="form shadow-lg border border-dark-subtle border-2 p-4 rounded bg-light"  id="medicamentoForm" action="/create" method="POST">
-                <h5 class="mb-1 text-center">🧪 Agregar Producto 💉</h5>
-
-                <div class="mb-1">
-                    <label class="form-label" for="nombre">Nombre</label>
-                    <input class="form-control" maxlength="30" minlength="5" type="text" id="nombre" name="Nombre" required>
-                </div>
-
+                <h5 class="fw-bold mb-2 text-center"><i class="bi bi-capsule"></i> Agregar Producto Médico <i class="bi bi-bandaid"></i></h5>
                 <div class="mb-1">
                     <label class="form-label" for="clasificacion">Clasificación</label>
                     <select class="form-select text-center" id="clasificacionSelect" name="Clasificacion" required>
@@ -114,8 +108,7 @@
                     <% for(var i=0; i<products.length; i++) {%>
                         <tr class="align-middle">
                             <!--<td><%= products[i].ProductoID %></td>-->
-                            <td><%= i + 1 %></td>
-                            <!-- <td><%= products[i].Nombre %></td> -->
+                            <td class="fw-bold"><%= i + 1 %></td>
                             <td><%= products[i].Clasificacion %></td>
                             <td><%= products[i].Presentacion %></td>
                             <td class="text-wrap"><%= products[i].Sustancia_activa %></td>
@@ -133,11 +126,11 @@
                                 // Esto es para dividir el tiempo de diferencia que esta en mili segundos a meses
                             %>
                             <% if (diffMeses > 11) { %>
-                                <td><span class="d-inline badge  text-bg-success" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                                <td><span class="d-inline badge  text-bg-success shadow-sm" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
                             <% } else if (diffMeses >=1) { %>
-                                <td><span class="d-inline badge" style="color: white; background-color: #ffb308; font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                                <td><span class="d-inline badge shadow-sm" style="color: white; background-color: #ffb308; font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
                             <% } else { %>
-                                <td><span class="d-inline badge  text-bg-danger" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                                <td><span class="d-inline badge text-bg-danger shadowm-sm" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
                             <% } %>
                             <!-- FIN SEMAFORO DE COLORES CON FECHA.-->
 

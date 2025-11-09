@@ -14,7 +14,6 @@ controller.list = (req, res) => {
 };
 controller.create = (req, res) => {
     const data = [
-        req.body.Nombre,
         req.body.Clasificacion,
         req.body.Presentacion,
         req.body.Sustancia,
@@ -31,7 +30,7 @@ controller.create = (req, res) => {
             return res.status(500).json({ error: 'DB connection error' });
         }
         console.log(data);
-        conn.query('CALL INS_PRODUCT( ?, ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
+        conn.query('CALL INS_PRODUCT( ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
             if (err) {
                 console.error('Query error:', err);
                 return res.status(500).json({ error: 'DB query error' });
@@ -80,7 +79,6 @@ controller.update = (req, res) => {
     const { id } = req.params;
     const data = [
         req.body.ID,
-        req.body.Nombre,
         req.body.Clasificacion,
         req.body.Presentacion,
         req.body.Sustancia,
@@ -94,7 +92,7 @@ controller.update = (req, res) => {
             console.error('Connection error:', err);
             return res.status(500).json({ error: 'DB connection error' });
         }
-        conn.query('CALL EDIT_PRODUCT( ?, ?, ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
+        conn.query('CALL EDIT_PRODUCT( ?, ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
             if (err) {
                 console.error('Query error:', err);
                 return res.status(500).json({ error: 'DB query error' });
