@@ -1,5 +1,7 @@
 import { Router } from "express";
 import productController from '../controllers/productsController.js';
+import {methods as authentication} from '../controllers/authController.js';
+
 
 const router = new Router();
 // Configuración de EJS, es decir las rutas de las vistas
@@ -15,5 +17,8 @@ router.post('/update/:id', productController.update);
 
 // Rutas para productos
 
-
+//API
+router.post('/api/register', authentication.register);
+router.get('/api/login', authentication.login);
+//
 export default router;
