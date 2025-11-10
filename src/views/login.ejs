@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Módulo de Enfermería</title>
+
+  <!-- MDBootstrap CSS & JS -->
+  <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.2.0/mdb.min.css"
+    rel="stylesheet"
+  />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.2.0/mdb.min.js"></script>
+
+  <!-- CSS personalizado para login -->
+  <link rel="stylesheet" href="/css/login.css">
+
+</head>
+<body>
+    <section class="h-100 gradient-form">
+    <div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-xl-10">
+          <div class="card rounded-3 text-black">
+            <div class="row g-0">
+
+              <!-- Columna izquierda: formulario -->
+              <div class="col-lg-6">
+                <div class="card-body p-md-5 mx-md-4">
+                  <div class="text-center">
+                    
+                    <img src="/img/login.png" style="width:150px;" alt="logo">
+                    <h4 class="mt-1 mb-5 pb-1">Módulo de Enfermería UG</h4>
+                  </div>
+
+                  <form action="/login" method="POST">
+                    <p>Inicia sesión en tu cuenta</p>
+
+                      <div class="mb-4">
+                        <label for="correo" class="form-label">Correo</label>
+                        <input type="email" id="correo" name="correo" class="form-control" placeholder="Ingresa tu correo" required/>
+                      </div>
+
+                      <div class="mb-4">
+                        <label for="password" class="form-label">Contraseña</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Ingresa tu contraseña" required/>   
+                      </div>
+
+
+                    <div class="text-center pt-1 mb-5 pb-1">
+                      <button class="btn btn-primary btn-block fa-lg gradient-custom-2 mb-3" type="submit">
+                        Iniciar sesión
+                      </button>
+                      <a class="text-muted" href="#">¿Olvidaste tu contraseña?</a>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-center pb-4">
+                      <p class="mb-0 me-2">¿No tienes cuenta?</p>
+                      <button type="button" class="btn btn-outline-danger" data-mdb-toggle="modal" data-mdb-target="#modalRegistro">
+                      Crear nueva
+                    </button>
+
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Columna derecha: imagen o información -->
+              <div class="col-lg-6 d-flex align-items-center gradient-custom-2">
+                <div class="text-white px-3 py-4 p-md-5 mx-md-4">
+                  <h4 class="mb-4">La UG tiene su propio lema y escudo con mucho significado</h4>
+                  <p class="small mb-0"> 
+                    “La verdad os hará libres.”
+                    Proviene del Evangelio de San Juan, y representa la búsqueda del conocimiento como camino hacia la libertad.
+                    Su escudo incluye símbolos de la fe, el conocimiento y la justicia.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Modal de registro -->
+          <div class="modal fade" id="modalRegistro" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog"><div class="modal-content">
+              <form action="/register" method="POST">
+                <div class="modal-header"><h5 class="modal-title">Crear nueva cuenta</h5></div>
+                <div class="modal-body">
+                  <div class="form-outline mb-3">
+                    <input class="form-control" name="nombre" required />
+                    <label class="form-label">Nombre completo</label>
+                  </div>
+                  <div class="form-outline mb-3">
+                    <input type="email" class="form-control" name="correo" required />
+                    <label class="form-label">Correo</label>
+                  </div>
+                  <div class="form-outline mb-1">
+                    <input type="password" class="form-control" name="password" required />
+                    <label class="form-label">Contraseña</label>
+                  </div>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn btn-secondary" data-mdb-dismiss="modal" type="button">Cancelar</button>
+                  <button class="btn btn-primary" type="submit">Registrar</button>
+                </div>
+              </form>
+            </div></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const modalTrigger = document.querySelector('[data-mdb-target="#modalRegistro"]');
+    const modalElement = document.getElementById('modalRegistro');
+
+    if (modalTrigger && modalElement) {
+      modalTrigger.addEventListener('click', () => {
+        const modal = new mdb.Modal(modalElement);
+        modal.show();
+      });
+    } else {
+      console.warn('No se encontró el modal o el botón.');
+    }
+  });
+
+</script>
+
+  <%- include('partials/footer') %>
+  
+</body>
+</html>
