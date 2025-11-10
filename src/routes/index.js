@@ -1,6 +1,6 @@
 import { Router } from "express";
 import productController from '../controllers/productsController.js';
-import {methods as authentication} from '../controllers/authController.js';
+import {methods as authentication} from '../controllers/authenticationController.js';
 
 
 const router = new Router();

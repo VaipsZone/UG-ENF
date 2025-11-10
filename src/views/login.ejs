@@ -4,17 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Login - Módulo de Enfermería</title>
-
-  <!-- MDBootstrap CSS & JS -->
-  <link
-    href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.2.0/mdb.min.css"
-    rel="stylesheet"
-  />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/7.2.0/mdb.min.js"></script>
-
-  <!-- CSS personalizado para login -->
+    <%- include('partials/head') %>
   <link rel="stylesheet" href="/css/login.css">
-
 </head>
 <body>
     <section class="h-100 gradient-form">
@@ -112,24 +103,6 @@
     </div>
 
   </section>
-  <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const modalTrigger = document.querySelector('[data-mdb-target="#modalRegistro"]');
-    const modalElement = document.getElementById('modalRegistro');
-
-    if (modalTrigger && modalElement) {
-      modalTrigger.addEventListener('click', () => {
-        const modal = new mdb.Modal(modalElement);
-        modal.show();
-      });
-    } else {
-      console.warn('No se encontró el modal o el botón.');
-    }
-  });
-
-</script>
-
   <%- include('partials/footer') %>
-  
 </body>
 </html>
