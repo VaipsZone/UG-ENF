@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title> <%= title %> </title>
+        <!-- AQUI INCLUIMOS TODAS LAS LIBRERIAS DE src/views/partials/head.ejs -->
+        <%- include("partials/head") %>
+        <link rel="stylesheet" href="/css/main1.css">
+
+        <!-- -->
+    </head>
+    <body>
+        <header>
+            <%- include('partials/navigation') %>
+        </header>
+        <main>
+            <div id="body1" class="container-fluid me-3 d-flex justify-content-center align-items-center opacity-100" style="height: 90vh; background-image: linear-gradient(to right, #004ed3, #0e5be4, #1764ea, #307cff)">
+                <img src="/img/nurse.png" alt="Nurse Image" class="img-fluid d-none d-md-block" style="max-height: 80vh; margin-left: 10vh;">
+                <div class="text-center container m-2 py-5 rounded-3 text-light" style="background-color: rgba(0,255,255,0.1); border: #f8f9fa; border-width: 2px; border-style: solid;">
+                    <h1 class="display-4 mb-4 fw-bold">Bienvenid@ a UG-ENF</h1>
+                    <p class="lead mb-4 fw-semibold">Administra y controla tu inventario de manera eficiente y sencilla.</p>
+                    <a href="/inventario" class="btn btn-light btn-lg">Ir al Inventario</a>
+                </div>
+            </div>
+        </main>
+
+
+        <%- include('partials/footer') %>
+    </body>
+</html>
