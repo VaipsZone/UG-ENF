@@ -44,10 +44,6 @@ SELECT * FROM ENFERMERA;
 /*
  * INSERTARE UNA ENFERMERA TEMPORAL XD
  * */
-#INSERT INTO ENFERMERA (Nombre, Apellido_pat, Apellido_mat, Telefono) VALUES ("Isabella", "Torres", "Vargas", "4451234567");
-#TRUNCATE TABLE USERS;
-## CREARE EL USUARIO PARA ELLA
-#CALL ADD_USER (1,"Isabella02","$2b$05$s9HxgcMjnU4nmvXw5zG1Q.K7BNwUaVCHJaQZf.h3ZSlmcoKyUyNAa", "user1.webp");
 ## SP para obtener usuario con su info
 DELIMITER //
 DROP PROCEDURE IF EXISTS GET_USER_BY_ID;
