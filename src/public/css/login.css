@@ -4,10 +4,10 @@ background: #fccb90;
 
 /* Chrome 10-25, Safari 5.1-6 */
 /* Chrome 10-25, Safari 5.1-6 */
-background: -webkit-linear-gradient(to right, #CBA052, #917644, #335C81, #002855);
+background: -webkit-linear-gradient(to right, #ffffff, #b3c1b2, #74b39c, #39937c);
 
 /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-background: linear-gradient(to right, #CBA052, #917644, #335C81, #002855);
+background: linear-gradient(to right,  #ffffff, #e2f8e1, #a8fddd, #71fddc);
 
 }
 
@@ -37,29 +37,22 @@ border-bottom-right-radius: .3rem;
   border-color: #0072ff;  /* color UG azul */
   box-shadow: 0 0 5px rgba(0, 114, 255, 0.3);
 }
-
 .form-label {
   color: #555;
   font-weight: 500;
 }
-
 body {
   /* Fondo con textura tipo panal */
   background-image: url("/img/panal.png");
-
   /* Que el fondo se vea completo, sin cortes */
   background-size: cover;
-
   /* Centra la textura y mantiene proporción */
   background-position: center;
-
   /* Fija el fondo aunque el usuario haga scroll */
   background-attachment: fixed;
-
   /* Capa de color semitransparente encima para suavizar */
   background-color: rgba(255, 255, 255, 0.9);
   background-blend-mode: lighten;
-
   /* Transición suave al redimensionar */
   transition: background-size 0.3s ease;
 }

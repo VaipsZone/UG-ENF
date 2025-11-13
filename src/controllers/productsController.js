@@ -7,7 +7,7 @@ controller.list = (req, res) => {
             console.error('Connection error:', err);
             return res.status(500).json({ error: 'DB connection error' });
         }
-        console.log(products);
+        //console.log(products);
         res.render('inventario', { products : products[0] });
         });
     });
@@ -29,7 +29,7 @@ controller.create = (req, res) => {
             console.error('Connection error:', err);
             return res.status(500).json({ error: 'DB connection error' });
         }
-        console.log(data);
+        //console.log(data);
         conn.query('CALL INS_PRODUCT( ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
             if (err) {
                 console.error('Query error:', err);
