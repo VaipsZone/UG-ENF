@@ -13,8 +13,9 @@ DELIMITER ;
 ##SET GLOBAL log_bin_trust_function_creators = 1;
 
 DELIMITER //
+DROP TRIGGER IF EXISTS T_Fecha_Registro_Producto;
 CREATE TRIGGER T_Fecha_Registro_Producto
-    BEFORE INSERT ON `PRODUCTO_MEDICO`
+    BEFORE INSERT ON `PRODUCTOS_MEDICOS`
     FOR EACH ROW
 BEGIN
     IF NEW.`Fecha_registro` IS NULL THEN
@@ -31,11 +32,11 @@ DELIMITER ;
 #===========================================
 ## INSERSION DE PRODUCTO
 DELIMITER //
+DROP PROCEDURE IF EXISTS INS_PRODUCT;
 CREATE PROCEDURE INS_PRODUCT(
-    N_Nombre varchar(30),
     N_Clasificacion varchar(30),
     N_Presentacion varchar(30),
-    N_Sustancia varchar(50),
+    N_Sustancia varchar(100),
     N_Cantidad int,
     N_Pastillas int,
     N_Sede VARCHAR(30),
@@ -49,8 +50,8 @@ SELECT 'Ocurrió un error al insertar el producto.' AS message;
 END;
 START TRANSACTION;
 
-INSERT INTO PRODUCTO_MEDICO (Nombre, Clasificacion, Presentacion, Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad)
-VALUES (N_Nombre, N_Clasificacion, N_Presentacion,N_Sustancia,N_Cantidad,N_Pastillas,N_Sede,N_FechaCad);
+INSERT INTO PRODUCTOS_MEDICOS (Clasificacion, Presentacion, Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad)
+VALUES (N_Clasificacion, N_Presentacion,N_Sustancia,N_Cantidad,N_Pastillas,N_Sede,N_FechaCad);
 COMMIT;
 SELECT 'Producto insertado correctamente.' AS message;
 END;
@@ -63,7 +64,8 @@ DELIMITER ;
 
 ##====================================================
 ## ELIMINACION DE PRODUCTO (NECESARIO IMPLEMENTAR SOFT DELETE)
-CREATE PROCEDURE Del_Product(
+DROP PROCEDURE IF EXISTS Del_Product;
+CREATE PROCEDURE DEL_PRODUCT(
     N_ProductoID INT
 )
 BEGIN
@@ -78,14 +80,14 @@ END;
 START TRANSACTION;
 
 -- Validar existencia
-SELECT COUNT(*) INTO v_count FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT COUNT(*) INTO v_count FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 
 -- Validar estado
 IF v_count = 1 THEN
-SELECT Status INTO v_status FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT Status INTO v_status FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 
 IF v_status = 1 THEN
-UPDATE PRODUCTO_MEDICO SET Status = 0 WHERE ProductoID = N_ProductoID;
+UPDATE PRODUCTOS_MEDICOS SET Status = 0 WHERE ProductoID = N_ProductoID;
 SELECT 'Producto eliminado correctamente' AS message;
 COMMIT;
 ELSE
@@ -103,22 +105,22 @@ END;
 
 #=====================================================
 #		 MOSTRAR PRODUCTOS VALIDOS (con status 1)
-
+DROP PROCEDURE IF EXISTS SHOW_PRODUCTS;
 CREATE PROCEDURE IF NOT EXISTS SHOW_PRODUCTS()
 BEGIN
-SELECT * FROM PRODUCTO_MEDICO WHERE STATUS >= 1 ORDER BY Nombre ASC;
+SELECT * FROM PRODUCTOS_MEDICOS WHERE STATUS >= 1 ORDER BY Sustancia_Activa ASC;
 END;
 
 #CALL SHOW_PRODUCTS();
 
 #==================================================
 # EDITAR PRODUCTO
+DROP PROCEDURE IF EXISTS EDIT_PRODUCT;
 CREATE PROCEDURE IF NOT EXISTS EDIT_PRODUCT(
 	N_ProductoID int,
-	N_Nombre varchar(30),
 	N_Clasificacion varchar(30),
 	N_Presentacion varchar(30),
-	N_Sustancia varchar(50),
+	N_Sustancia varchar(100),
 	N_Cantidad int,
 	N_Pastillas int,
 	N_Sede VARCHAR(30),
@@ -132,12 +134,12 @@ BEGIN
 ROLLBACK;
 SELECT 'Ocurrió un error al insertar el producto.' AS message;
 END;
-SELECT COUNT(*) INTO v_count FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT COUNT(*) INTO v_count FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 START TRANSACTION;
 IF (v_count = 1) THEN
-SELECT Status INTO v_status FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT Status INTO v_status FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 IF (v_status = 1) THEN
-UPDATE PRODUCTO_MEDICO SET Nombre = N_Nombre,
+UPDATE PRODUCTOS_MEDICOS SET Nombre = N_Nombre,
                            Clasificacion = N_Clasificacion,
                            Presentacion = N_Presentacion,
                            Sustancia_activa = N_Sustancia,
@@ -158,6 +160,7 @@ END IF;
 END;
 ##=====================================================
 ## GET DETAILS (OBTENER INFO DE UN PREDUCTO)
+DROP PROCEDURE IF EXISTS GET_PRODUCT;
 CREATE PROCEDURE IF NOT EXISTS GET_PRODUCT(
 	N_ProductoID int
 )
@@ -169,7 +172,7 @@ BEGIN
 ROLLBACK;
 SELECT 'Ocurrió un error al insertar el producto.' AS message;
 END;
-SELECT COUNT(*) INTO v_count FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT COUNT(*) INTO v_count FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 IF (v_count = 1) THEN
 SELECT Status INTO v_status FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
 IF (v_status = 1) THEN
@@ -182,4 +185,4 @@ SELECT "No existe el producto en la Base de datos." as message;
 END IF;
 END;
 
-##CALL GET_PRODUCT(1);
+#CALL GET_PRODUCT(2);

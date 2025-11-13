@@ -5,21 +5,29 @@
 #DROP TABLE PACIENTE;
 #ALTER TABLE PRODUCTO_MEDICO AUTO_INCREMENT = 1;
 
-CREATE TABLE IF NOT EXISTS PRODUCTO_MEDICO(
-    ProductoID INT AUTO_INCREMENT PRIMARY KEY,
-    Status int(1) DEFAULT 1 not null check (Status in (0,1)),
-    Nombre VARCHAR(30),
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_spanish_ci;
+
+CREATE TABLE IF NOT EXISTS PRODUCTOS_MEDICOS(
+    ProductoID INT PRIMARY KEY AUTO_INCREMENT,
+    Status int(1) DEFAULT 1 not null check (Status in (0,1,2)),
     Clasificacion VARCHAR(30),
     Presentacion VARCHAR(30),
-    Sustancia_activa VARCHAR(50),
+    Sustancia_activa VARCHAR(100),
     Cantidad INT(10),
     No_pastillas INT(10),
     Sede VARCHAR(30),
     Fecha_caducidad DATE,
     Fecha_registro DATE
-)
-CHARACTER SET utf8mb4
-COLLATE utf8mb4_spanish_ci;
+);
+/*  MIGRACION A NUEVA TABLA
+INSERT INTO PRODUCTOS_MEDICOS (ProductoID, Status, Clasificacion, Presentacion, 
+Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad, Fecha_registro) SELECT ProductoID, Status, Clasificacion, Presentacion, 
+Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad, Fecha_registro FROM PRODUCTO_MEDICO;
+SELECT * FROM PRODUCTOS_MEDICOS;
+DROP TABLE PRODUCTO_MEDICO_TEMP;
+*/
+
 
 CREATE TABLE IF NOT EXISTS ENFERMERA(
     EnfermeraID INT AUTO_INCREMENT PRIMARY KEY,
@@ -68,7 +76,7 @@ COLLATE utf8mb4_spanish_ci;
 SHOW TABLES;
 
 CREATE USER 'webclient'@'%' IDENTIFIED BY '[PASSWORD]';
-GRANT EXECUTE ON PROCEDURE `UG-ENF`.`Del_Product` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`DEL_Product` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`EDIT_PRODUCT` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`INS_PRODUCT` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`SHOW_PRODUCTS` TO 'webclient'@'%';
