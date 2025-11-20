@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Reporte Enfermería</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- TU CSS -->
+    <link rel="stylesheet" href="/css/report.css">
+
+    <!-- Bootstrap y otros includes -->
+    <%- include("partials/head") %>
+  </head>
+
+  <body>
+
+    <!-- NAVBAR -->
+    <header><%- include('partials/navigation') %></header>
+
+    <div class="container-fluid">
+      <div class="row">
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <main class="col-12 px-md-4">
+
+  <h1 class="text-center mt-4 mb-4 fw-bold">Reportes</h1>
+
+  <!-- CONTENEDOR LIMITADO (ANCHO EXACTO) -->
+  <div class="content-max">
+
+      <!-- Fila superior -->
+      <div class="d-flex justify-content-between align-items-center mb-4">
+
+          <!-- Botón filtro -->
+          <button class="btn btn-filtro">
+              Filtrado para Mensual o Semestral
+          </button>
+
+          <!-- Botones exportación -->
+          <div class="d-flex gap-3">
+              <button class="btn btn-pdf">Exportar PDF</button>
+              <button class="btn btn-excel">Exportar Excel</button>
+          </div>
+
+      </div>
+
+      <!-- TABLA del mismo ancho -->
+      <div class="table-wrapper mt-4">
+          <div class="tabla-contenedor">
+              <table class="table table-bordered tabla-reporte">
+                  <thead class="tabla-encabezado">
+                      <tr>
+                          <th>Clasificación por mecanismo</th>
+                          <th>Presentación</th>
+                          <th>Sustancia activa</th>
+                          <th>Fecha de caducidad</th>
+                          <th>Cantidad</th>
+                          <th>No. pastillas</th>
+                          <th>Sede</th>
+                          <th>Fecha</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr>
+                          <td colspan="8" class="text-center py-5">
+                              No hay datos disponibles
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+      </div>
+
+  </div> <!-- END content-max -->
+
+</main>
+
+
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

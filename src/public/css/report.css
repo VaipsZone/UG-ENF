@@ -1,0 +1,79 @@
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* TÍTULO */
+h1 {
+  font-weight: bold;
+}
+
+/* Botón del filtro */
+.btn.btn-filtro {
+  border: 3px solid #00a6d6;
+  padding: 8px 18px;
+  font-weight: 600;
+  background: #c4f1ff;
+}
+.btn.btn.btn-filtro:hover{
+  background: #00a6d6 !important;
+  color: white !important;
+}
+
+/* Botón PDF */
+.btn.btn-pdf {
+  border: 3px solid #ff0000;
+  padding: 8px 18px;
+  font-weight: 600;
+  background: white;
+}
+.btn.btn-pdf:hover{
+  background: #ff0000 !important;
+  color: white !important;
+}
+
+/* Botón Excel */
+.btn.btn-excel {
+  border: 3px solid #3cb371;
+  padding: 8px 18px;
+  font-weight: 600;
+  background: white;
+}
+.btn.btn-excel:hover{
+  background: #3cb371 !important;
+  color: white !important;
+}
+
+/* Contenedor con ANCHO EXACTO */
+.content-max {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Centrar tabla dentro del content-max */
+.table-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.tabla-contenedor {
+  width: 100%;
+}
+
+.tabla-reporte {
+  width: 100%;
+}
+
+/* Encabezados de tabla */
+.tabla-encabezado th{
+  background: #00a6d6 !important;
+  color: rgb(0, 0, 0) !important;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Bordes gruesos */
+.tabla-reporte,
+.tabla-reporte th,
+.tabla-reporte td {
+  border: 3px solid black !important;
+}
