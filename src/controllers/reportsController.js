@@ -204,15 +204,7 @@ controller.list = (req, res) => {
                 const hideBadgeRaw = req.query.hideBadge || req.query.hideFilter;
                 const showFilterBadge = !(hideBadgeRaw === '1' || hideBadgeRaw === 'true');
                 
-                /* Renderiza la plantilla EJS 'reportes.ejs' con los datos del snapshot temporal
-
-                   Parámetros pasados a la vista:
-                   - products: array de productos del snapshot temporal
-                   - period: 'temp' indica que es snapshot temporal
-                   - month/year/semester: null porque no aplican para snapshot temporal
-                   - currentMonth: mes actual para el botón "Borrar"
-                   - showFilterBadge: si mostrar el badge del filtro activo
-                   - tempId: ID del snapshot para usarlo en enlaces de exportación */
+                /* Renderiza la plantilla 'reportes.ejs' con los datos del snapshot temporal */
                 res.render('reportes', { 
                     products: rows || [], 
                     period, 
