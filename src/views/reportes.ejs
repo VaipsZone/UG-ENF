@@ -1,84 +1,192 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8">
-    <title>Reporte Enfermería</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <!-- TU CSS -->
-    <link rel="stylesheet" href="/css/report.css">
-
-    <!-- Bootstrap y otros includes -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Reportes - Mensuales / Semestrales</title>
     <%- include("partials/head") %>
-  </head>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/reports.css">
+</head>
+<body>
+<header>
+    <%- include('partials/navigation') %>
+</header>
 
-  <body>
+<div class="logo">
+    <img src="/img/imagen.jpg" alt="Universidad de Guanajuato">
+</div>
+<h1>Reportes</h1>
+<div class="container-fluid mt-3">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="d-flex align-items-center">
+        <!-- Botón desplegable Filtrar en esquina superior izquierda -->
+        <div class="filter-bar">
+            <div class="dropdown" data-bs-auto-close="outside">
+                <button class="btn btn-outline-primary btn-sm dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    Filtrar
+                </button>
+                <div class="dropdown-menu p-3" aria-labelledby="filterDropdown" style="min-width: 220px;">
+                    <!-- Mensual: muestra selector de mes y botón aplicar -->
+                    <form id="monthForm" class="d-flex flex-column gap-2" onsubmit="return false;">
+                        <label class="form-label mb-0">Mensual</label>
+                        <input id="monthInput" class="form-control form-control-sm" type="month" aria-label="Seleccionar mes">
+                        <div class="d-flex justify-content-end">
+                            <button id="applyMonth" class="btn btn-primary btn-sm" type="button">Aplicar</button>
+                        </div>
+                    </form>
+                    <div class="dropdown-divider"></div>
+                    <!-- Semestral: selector de año y semestre -->
+                    <form id="semesterForm" class="d-flex flex-column gap-2" onsubmit="return false;">
+                        <label class="form-label mb-0">Semestral</label>
+                        <select id="semesterYear" class="form-select form-select-sm mb-1">
+                            <% const currentYear = new Date().getFullYear(); %>
+                            <% for(let y = currentYear; y >= currentYear-5; y--) { %>
+                                <option value="<%= y %>"><%= y %></option>
+                            <% } %>
+                        </select>
+                        <select id="semesterPeriod" class="form-select form-select-sm mb-2">
+                            <option value="1">Enero-Junio</option>
+                            <option value="2">Julio-Diciembre</option>
+                        </select>
+                        <div class="d-flex justify-content-end">
+                            <button id="applySemester" class="btn btn-primary btn-sm" type="button">Aplicar</button>
+                        </div>
+                    </form>
+                    <div class="dropdown-divider"></div>
+                    <!-- Estado actual del inventario: crea snapshot temporal en servidor -->
+                    <div class="d-flex">
+                        <a class="btn btn-outline-success btn-sm w-100" href="/temp_snapshot/create">Estado actual del inventario</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <% 
+            // Preparar URL de redirección al mes actual codificada para usar en botones
+            const redirectToMonth = '/reportes?period=mensual&month=' + currentMonth + '&hideBadge=1';
+            const redirectEncoded = encodeURIComponent(redirectToMonth);
+        %>
+        <!-- Cuadro que muestra el filtro activo y botón Borrar -->
+        <% if (typeof period !== 'undefined' && period === 'mensual' && month && showFilterBadge) { %>
+            <div id="activeFilterBox" class="d-flex align-items-center ms-3">
+                <div class="badge bg-primary text-white me-2">Mensual:
+                    <% 
+                        // Evitar parseo "YYYY-MM-DD" que puede interpretarse en UTC y desplazar el día/mes.
+                        const parts = month.split('-');
+                        const ymDate = new Date(parseInt(parts[0],10), parseInt(parts[1],10)-1, 1);
+                    %>
+                    <%= ymDate.toLocaleString('es-MX', { month: 'long', year: 'numeric' }) %>
+                </div>
+                <a id="clearFilter" class="btn btn-outline-secondary btn-sm" href="/reportes?period=mensual&month=<%= currentMonth %>&hideBadge=1">Borrar</a>
+            </div>
+        <% } else if (typeof period !== 'undefined' && period === 'semestral' && year && semester && showFilterBadge) { %>
+            <div id="activeFilterBox" class="d-flex align-items-center ms-3">
+                <div class="badge bg-primary text-white me-2">Semestral: <%= semester === '1' || semester === 1 ? 'Enero-Junio' : 'Julio-Diciembre' %> - <%= year %></div>
+                <a id="clearFilter" class="btn btn-outline-secondary btn-sm" href="/reportes?period=mensual&month=<%= currentMonth %>&hideBadge=1">Borrar</a>
+            </div>
+        <% } else if (typeof period !== 'undefined' && period === 'temp' && typeof tempId !== 'undefined' && tempId && showFilterBadge) { %>
+            <div id="activeFilterBox" class="d-flex align-items-center ms-3">
+                <div class="badge bg-primary text-white me-2">Estado actual del inventario</div>
+                <a id="clearFilter" class="btn btn-outline-secondary btn-sm" href="/temp_snapshot/drop?tempId=<%= tempId %>&redirect=<%= encodeURIComponent('/reportes?period=mensual&month=' + currentMonth + '&hideBadge=1') %>">Borrar</a>
+            </div>
+        <% } %>
+        
+        </div>
 
-    <!-- NAVBAR -->
-    <header><%- include('partials/navigation') %></header>
-
-    <div class="container-fluid">
-      <div class="row">
-
-        <!-- CONTENIDO PRINCIPAL -->
-        <main class="col-12 px-md-4">
-
-  <h1 class="text-center mt-4 mb-4 fw-bold">Reportes</h1>
-
-  <!-- CONTENEDOR LIMITADO (ANCHO EXACTO) -->
-  <div class="content-max">
-
-      <!-- Fila superior -->
-      <div class="d-flex justify-content-between align-items-center mb-4">
-
-          <!-- Botón filtro -->
-          <button class="btn btn-filtro">
-              Filtrado para Mensual o Semestral
-          </button>
-
-          <!-- Botones exportación -->
-          <div class="d-flex gap-3">
-              <button class="btn btn-pdf">Exportar PDF</button>
-              <button class="btn btn-excel">Exportar Excel</button>
-          </div>
-
-      </div>
-
-      <!-- TABLA del mismo ancho -->
-      <div class="table-wrapper mt-4">
-          <div class="tabla-contenedor">
-              <table class="table table-bordered tabla-reporte">
-                  <thead class="tabla-encabezado">
-                      <tr>
-                          <th>Clasificación por mecanismo</th>
-                          <th>Presentación</th>
-                          <th>Sustancia activa</th>
-                          <th>Fecha de caducidad</th>
-                          <th>Cantidad</th>
-                          <th>No. pastillas</th>
-                          <th>Sede</th>
-                          <th>Fecha</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr>
-                          <td colspan="8" class="text-center py-5">
-                              No hay datos disponibles
-                          </td>
-                      </tr>
-                  </tbody>
-              </table>
-          </div>
-      </div>
-
-  </div> <!-- END content-max -->
-
-</main>
-
-
-      </div>
+        <!-- Botones de export en esquina superior derecha -->
+        <div class="export-buttons d-flex gap-2">
+            <% if (typeof period !== 'undefined' && period === 'temp' && typeof tempId !== 'undefined' && tempId) { %>
+                <!-- Cuando estamos mostrando snapshot temporal, los botones llaman a la ruta que dropea la snapshot temporal
+                     y puede incluir un parámetro `action` para exportar (a implementar). -->
+                <button id="exportPdf" class="btn btn-danger btn-sm" onclick="window.location.href='/temp_snapshot/drop?tempId=<%= tempId %>&action=exportPdf&redirect=<%= redirectEncoded %>'"><i class="bi bi-file-earmark-pdf"></i> Exportar PDF</button>
+                <button id="exportCsv" class="btn btn-success btn-sm" onclick="window.location.href='/temp_snapshot/drop?tempId=<%= tempId %>&action=exportCsv&redirect=<%= redirectEncoded %>'"><i class="bi bi-file-earmark-spreadsheet"></i> Exportar CSV</button>
+            <% } else { %>
+                <button id="exportPdf" class="btn btn-danger btn-sm"><i class="bi bi-file-earmark-pdf"></i> Exportar PDF</button>
+                <button id="exportCsv" class="btn btn-success btn-sm"><i class="bi bi-file-earmark-spreadsheet"></i> Exportar CSV</button>
+            <% } %>
+        </div>
     </div>
 
-    <%- include('partials/footer') %>
-  </body>
+    <div class="row">
+        <div class="col-12">
+            <!-- Contenedor de la tabla con scroll horizontal y vertical -->
+            <div id="reportTableHolder" class="table-responsive table-scroll shadow border rounded border-dark-subtle p-2 bg-white">
+                <table class="table table-bordered table-striped table-hover mb-0" id="tablaReportes">
+                    <thead>
+                    <tr class="align-middle">
+                        <% if (typeof period !== 'undefined' && period === 'semestral') { %>
+                            <th scope="col">Mes de captura</th>
+                        <% } %>
+                        <th scope="col">Clasificación</th>
+                        <th scope="col">Presentación</th>
+                        <th scope="col">Fecha de caducidad</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">No. Pastillas</th>
+                        <th scope="col">Sede</th>
+                        <th scope="col">Fecha de registro</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <% if (typeof products !== 'undefined' && products.length > 0) { %>
+                        <% for(var i=0; i<products.length; i++) { %>
+                            <tr class="align-middle">
+                                <% if (typeof period !== 'undefined' && period === 'semestral') { %>
+                                    <td>
+                                        <% if (products[i].snapshot_date) { %>
+                                            <%= new Date(products[i].snapshot_date).toLocaleString('es-MX', { month: 'long', year: 'numeric' }) %>
+                                        <% } else { %>
+                                            -
+                                        <% } %>
+                                    </td>
+                                <% } %>
+                                <td><%= products[i].Clasificacion %></td>
+                                <td><%= products[i].Presentacion %></td>
+                                <!-- Semáforo de colores según Fecha_caducidad -->
+                                <%
+                                    const fecha = products[i].Fecha_caducidad ? products[i].Fecha_caducidad.toISOString().split('T')[0] : null;
+                                    if (fecha) {
+                                        const [year, month, day] = fecha.split('-');
+                                        const fechaActual = new Date(Date.now());
+                                        const fechaP = new Date(year, month - 1, day);
+                                        const diff = fechaP - fechaActual;
+                                        const diffMeses = Math.floor(diff / (1000 * 60 * 60 * 24 * 30));
+                                    %>
+                                        <% if (diffMeses > 11) { %>
+                                            <td><span class="d-inline badge  text-bg-success shadow-sm" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                                        <% } else if (diffMeses >=1) { %>
+                                            <td><span class="d-inline badge shadow-sm" style="color: white; background-color: #ffb308; font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                                        <% } else { %>
+                                            <td><span class="d-inline badge text-bg-danger shadowm-sm" style="font-size: clamp(10px, 100%, 10vw)"><%= `${day}-${month}-${year}` %></span></td>
+                                        <% } %>
+                                    <% } else { %>
+                                        <td class="text-muted">-</td>
+                                    <% } %>
+                                <td><%= products[i].Cantidad %></td>
+                                <td><%= products[i].No_pastillas %></td>
+                                <td><%= products[i].Sede %></td>
+                                <td><%= products[i].Fecha_registro ? (products[i].Fecha_registro.toISOString().split('T')[0].split('-').reverse().join('-')) : '-' %></td>
+                            </tr>
+                        <% } %>
+                    <% } else { %>
+                        <tr>
+                            <% if (typeof period !== 'undefined' && period === 'semestral') { %>
+                                <td class="text-muted" colspan="8">No hay registros para mostrar.</td>
+                            <% } else { %>
+                                <td class="text-muted" colspan="7">No hay registros para mostrar.</td>
+                            <% } %>
+                        </tr>
+                    <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Script cliente para filtros y exportaciones -->
+<script src="/js/reportes.js"></script>
+
+<%- include('partials/footer') %>
+</body>
 </html>

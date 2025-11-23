@@ -1,0 +1,27 @@
+/* Estilos específicos para la página de reportes */
+
+.filter-bar label { font-size: 0.95rem; }
+
+.export-buttons button { min-width: 140px; }
+
+/* Contenedor con scroll horizontal y vertical limitado para muchos registros */
+.table-scroll {
+  max-height: 60vh; /* limita la altura para permitir scroll vertical */
+  overflow: auto; /* permite scroll en ambos ejes cuando sea necesario */
+}
+
+/* Asegura que la tabla conserve su ancho y permita scroll horizontal */
+#tablaReportes {
+  white-space: nowrap;
+  min-width: 900px; /* fuerza mínimo para que aparezca scroll si la ventana es estrecha */
+}
+
+/* Botones y elementos responsivos */
+@media (max-width: 768px) {
+  .export-buttons { gap: 6px; }
+  .export-buttons button { font-size: 0.82rem; padding: 6px 8px; }
+  .filter-bar { gap: 6px; }
+}
+
+/* Ajustes estéticos ligeros para badges semáforo */
+.badge { font-size: 0.9rem; }
