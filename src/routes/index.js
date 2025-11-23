@@ -10,6 +10,7 @@ router.get('/', (req, res) => res.redirect("/login"));
 router.get('/login', (req, res) => res.render('login',{title: 'Login'}));
 router.get('/home',auth.loggedOnly, (req, res) => res.render('index', {title: 'Pagina de Inicio'}));
 router.get('/about',auth.loggedOnly, (req, res) => res.render('about', {title: 'About Page'}));
+router.get('/reportes', auth.loggedOnly, (req, res) => {res.render('reportes', { title: 'Panel de Reportes' });});
 // RUTAS DEL CRUD
 //router.get('/editar', (req,res) => res.render('editar', {title: 'Editar medicamento'}));
 router.get('/inventario', auth.loggedOnly, productController.list);
