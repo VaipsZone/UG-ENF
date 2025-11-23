@@ -184,6 +184,49 @@
     </div>
 </div>
 
+<!-- LIBRERÍAS PARA PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+
+<!-- LIBRERÍA PARA EXCEL -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<!-- FUNCIÓN: EXPORTAR PDF -->
+<script>
+    document.getElementById("exportPdf").addEventListener("click", ()=>{
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.text("Reporte de Enfermería", 14, 10);
+
+        doc.autoTable({
+            html: '#tablaReportes',  
+            startY: 20,
+            theme: 'grid',
+            headStyles: { 
+                fillColor: [0, 166, 214],
+                textColor: [0, 0, 0]  
+            },
+            styles: { fontSize: 9 }
+        });
+
+        doc.save("reporte.pdf");
+    });
+</script>
+
+<!-- FUNCIÓN: EXPORTAR EXCEL -->
+<script>
+document.getElementById("exportCsv").addEventListener("click", () => {
+    const tabla = document.getElementById("tablaReportes");
+
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.table_to_sheet(tabla);
+
+    XLSX.utils.book_append_sheet(wb, ws, "Reporte");
+    XLSX.writeFile(wb, "reporte.xlsx");
+});
+</script>
+
 <!-- Script cliente para filtros y exportaciones -->
 <script src="/js/reportes.js"></script>
 
