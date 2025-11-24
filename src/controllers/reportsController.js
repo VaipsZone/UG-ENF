@@ -79,6 +79,7 @@ const generateReportHTML = (products, reportName) => {
                     <td>${fechaCaducidadHTML}</td>
                     <td>${product.Cantidad || 0}</td>
                     <td>${product.No_pastillas || 0}</td>
+                    <td>${product.Elementos_res || 0}</td>
                     <td>${product.Sede || 'N/A'}</td>
                     <td>${fechaRegistro}</td>
                 </tr>
