@@ -21,15 +21,24 @@ router.get('/editar/:id', auth.loggedOnly,auth.verificarSesion, productControlle
 router.post('/update/:id', auth.loggedOnly,productController.update);
 
 // RUTAS DE REPORTES
-// Ruta: GET /reportes
-router.get('/reportes', auth.loggedOnly, reportsController.list);
-
-// Ruta: GET /temp_snapshot/create
-router.get('/temp_snapshot/create', auth.loggedOnly, reportsController.createTempSnapshot);
-
-// Ruta: GET /temp_snapshot/drop
-router.get('/temp_snapshot/drop', auth.loggedOnly, reportsController.dropTempSnapshot);
-
+router.get('/reportes', auth.loggedOnly, (req, res) => {
+    req.getConnection((err, conn) => {
+        if (err) {
+            console.error('Connection error:', err);
+            return res.render('reportes', {title: 'Reportes', reports: []});
+        }
+        conn.query('CALL SHOW_REPORTS()', (queryErr, results) => {
+            if (queryErr) {
+                console.error('Query error:', queryErr);
+                return res.render('reportes', {title: 'Reportes', reports: []});
+            }
+            res.render('reportes', {title: 'Reportes', reports: results[0] || []});
+        });
+    });
+});
+router.post('/api/reports/generate-pdf', auth.loggedOnly, reportsController.generatePDF);
+router.post('/api/reports/generate-excel', auth.loggedOnly, reportsController.generateExcel);
+router.get('/api/reports/download/:id', auth.loggedOnly, reportsController.downloadReport);
 
 // Rutas para productos
 
