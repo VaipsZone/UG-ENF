@@ -15,10 +15,11 @@
     <%- include('partials/navigation') %>
 </header>
 
-<div class="logo">
+<div class="logo d-flex justify-content-center align-items-center my-3 gap-3">
     <img src="img/imagen.jpg" alt="Universidad de Guanajuato">
+    <h1>Administración de Medicamentos</h1>
 </div>
-<h1>Administración de Medicamentos</h1>
+
 <div class="container-fluid mb-1">
     <div class="row text-center mb-md-0 me-0 mb-5">
         <div class="col-12 col-md-3 ms-md-0 pe-0 ps-md-4 mb-md-5">
@@ -85,19 +86,19 @@
             </form>
         </div>
 
-        <div class="col-12 col-md-9 ms-md-0 mt-md-0 me-md-0 mt-3 pe-md-4 mx-0">
+        <div class="col-12 col-md-9 ms-md-0 mt-md-0 me-md-0 mt-3 pe-md-4 mx-0" style="max-height: 75vh">
             <!-- Tabla -->
-            <div id="tableholder" class="table-responsive shadow mt-0 border rounded border-dark-subtle border-2 mb-0 pb-0 container overflow-auto">
-                <table class ="table table-bordered table-striped table-hover mt-2 mx-0" id="tablaMedicamentos">
+            <div id="tableholder" class="tabla-scroll shadow mt-0 border rounded border-dark-subtle border-2 mb-0 pb-0 overflow-auto">
+                <table class ="table table-bordered table-striped table-hover pt-2 px-0 my-2" id="tablaMedicamentos">
                     <thead>
                     <tr class="align-middle">
-                        <th class="header_tablaIZQ" scope="col">#</th>
-                        <!-- <th scope="col">Nombre</th> -->
-                        <th class="header_tablaMID" scope="col">Clasificación</th>
-                        <th class="header_tablaMID" scope="col">Presentación</th>
-                        <th class="header_tablaMID" scope="col">Sustancia Activa</th>
-                        <th class="header_tablaMID" scope="col">Cantidad</th>
-                        <th scope="col">No. Pastillas</th>
+                        <th scope="col">#</th>
+                        <th scope="col">Clasificación</th>
+                        <th scope="col">Presentación</th>
+                        <th scope="col">Sustancia Activa</th>
+                        <th scope="col">Cajas</th>
+                        <th scope="col">No. P/caja</th>
+                        <th scope="col">Restantes</th>
                         <th scope="col">Sede</th>
                         <th scope="col">Fecha Caducidad</th>
                         <th scope="col">Acciones</th>
@@ -114,6 +115,7 @@
                             <td class="text-wrap"><%= products[i].Sustancia_activa %></td>
                             <td><%= products[i].Cantidad %></td>
                             <td><%= products[i].No_pastillas %></td>
+                            <td><%= products[i].Elementos_res %></td>
                             <td><%= products[i].Sede %></td>
                             <!--CONSTRUCCION DE LA TRANSFORMACION DE FECHA SEMAFORO DE COLORES-->
                             <%

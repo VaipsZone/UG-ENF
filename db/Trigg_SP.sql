@@ -39,6 +39,7 @@ CREATE PROCEDURE INS_PRODUCT(
     N_Sustancia varchar(100),
     N_Cantidad int,
     N_Pastillas int,
+    N_Elementos int,
     N_Sede VARCHAR(30),
     N_FechaCad DATE
 )
@@ -50,8 +51,8 @@ SELECT 'Ocurrió un error al insertar el producto.' AS message;
 END;
 START TRANSACTION;
 
-INSERT INTO PRODUCTOS_MEDICOS (Clasificacion, Presentacion, Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad)
-VALUES (N_Clasificacion, N_Presentacion,N_Sustancia,N_Cantidad,N_Pastillas,N_Sede,N_FechaCad);
+INSERT INTO PRODUCTOS_MEDICOS (Clasificacion, Presentacion, Sustancia_activa, Cantidad, No_pastillas, Elementos_res,Sede, Fecha_caducidad)
+VALUES (N_Clasificacion, N_Presentacion,N_Sustancia,N_Cantidad,N_Pastillas,N_Sede,N_Elementos,N_FechaCad);
 COMMIT;
 SELECT 'Producto insertado correctamente.' AS message;
 END;
@@ -123,6 +124,7 @@ CREATE PROCEDURE IF NOT EXISTS EDIT_PRODUCT(
 	N_Sustancia varchar(100),
 	N_Cantidad int,
 	N_Pastillas int,
+	N_Elementos int,
 	N_Sede VARCHAR(30),
 	N_FechaCad DATE
 )
@@ -145,6 +147,7 @@ UPDATE PRODUCTOS_MEDICOS SET Nombre = N_Nombre,
                            Sustancia_activa = N_Sustancia,
                            Cantidad = N_Cantidad,
                            No_pastillas = N_Pastillas,
+                           Elementos_res = N_Elementos,
                            Sede = N_Sede,
                            Fecha_caducidad = N_FechaCad WHERE ProductoID = N_ProductoID;
 
@@ -170,13 +173,13 @@ BEGIN
 	DECLARE exit HANDLER FOR SQLEXCEPTION
 BEGIN
 ROLLBACK;
-SELECT 'Ocurrió un error al insertar el producto.' AS message;
+SELECT 'Ocurrio un error al obtener el producto.' AS message;
 END;
 SELECT COUNT(*) INTO v_count FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 IF (v_count = 1) THEN
-SELECT Status INTO v_status FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT Status INTO v_status FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 IF (v_status = 1) THEN
-SELECT * FROM PRODUCTO_MEDICO WHERE ProductoID = N_ProductoID;
+SELECT * FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 ELSE
 SELECT "El producto está dado de baja." as message;
 END IF;
@@ -185,4 +188,4 @@ SELECT "No existe el producto en la Base de datos." as message;
 END IF;
 END;
 
-#CALL GET_PRODUCT(2);
+CALL GET_PRODUCT(2);

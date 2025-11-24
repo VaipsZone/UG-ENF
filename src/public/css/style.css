@@ -53,7 +53,15 @@
             font-size: clamp(14px, 2vw, 4px);
         }
         #tableholder{
-            max-height: clamp(40vh, 95%, 1000px);
+            width: 100%;
+            max-height: clamp(40vh, 100%, 1000px);
             scroll-behavior: smooth;
             scrollbar-width: thin;
+        }
+        .medicamentos-wrapper {
+            display: flex;
+            flex-direction: column;
+        }
+        .tabla-scroll {
+            flex: 1;
         }
