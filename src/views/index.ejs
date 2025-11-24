@@ -16,13 +16,56 @@
             <%- include('partials/navigation') %>
         </header>
         <main>
-            <div id="body1" class="container-fluid me-3 d-flex justify-content-center align-items-center opacity-100" style="height: 90vh; background-image: linear-gradient(to right, #004ed3, #0e5be4, #1764ea, #307cff)">
-                <img src="/img/nurse.png" alt="Nurse Image" class="img-fluid d-none d-md-block" style="max-height: 80vh; margin-left: 10vh;">
-                <div class="text-center container m-2 py-5 rounded-3 text-light" style="background-color: rgba(0,255,255,0.1); border: #f8f9fa; border-width: 2px; border-style: solid;">
-                    <h1 class="display-4 mb-4 fw-bold">Bienvenid@ a UG-ENF</h1>
-                    <p class="lead mb-4 fw-semibold">Administra y controla tu inventario de manera eficiente y sencilla.</p>
-                    <a href="/inventario" class="btn btn-light btn-lg">Ir al Inventario</a>
+            <div class="container-fluid ">
+                <!-- Carrusel principal -->
+                <div id="carruselPhotos" class="carousel slide p-5 mb-0" data-bs-ride="carousel" data-bs-interval="5000">
+                    <!-- Indicadores -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#carruselPhotos" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carruselPhotos" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    </div>
+
+                    <!-- Slides -->
+                    <div id="carruselPhotos" class="carousel slide pt-0  mb-0" data-bs-ride="carousel" data-bs-interval="5000">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="/img/carrousel1.svg" class="d-block w-75 mx-auto carousel-img" alt="Imagen 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="/img/carrousel2.svg" class="d-block w-75 mx-auto carousel-img" alt="Imagen 2">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controles -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carruselPhotos" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Anterior</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carruselPhotos" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Siguiente</span>
+                    </button>
                 </div>
+
+                <!-- Botones circulares en otra fila -->
+                <div id="content-box" class="row justify-content-center mt-0 text-center">
+                    <div class="col-12 d-flex justify-content-center gap-4 flex-wrap">
+                        <a href="/reportes" class="circle-btn">
+                            <i class="bi bi-bar-chart-line-fill fs-1 text-success"></i>
+                            <small class="fw-bold mt-2">Reportes</small>
+                        </a>
+                        <a href="/atencion" class="circle-btn">
+                            <i class="bi bi-heart-pulse-fill fs-1 text-danger"></i>
+                            <small class="fw-bold mt-2">Atención</small>
+                        </a>
+                        <a href="/inventario" class="circle-btn">
+                            <i class="bi bi-box-seam-fill fs-1 text-primary"></i>
+                            <small class="fw-bold mt-2">Admin</small>
+                        </a>
+                    </div>
+                </div>
+
             </div>
         </main>
 

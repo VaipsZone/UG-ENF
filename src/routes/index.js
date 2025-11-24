@@ -3,6 +3,7 @@ import productController from '../controllers/productsController.js';
 import reportsController from '../controllers/reportsController.js';  // Importa el controlador de reportes que contiene la lógica de negocio para reportes
 import {methods as authentication} from '../controllers/authenticationController.js';
 import {methods as auth} from '../middlewares/authorization.js';
+import {methods as notify} from '../controllers/notificacionesController.js';
 
 
 const router = new Router();
@@ -47,6 +48,8 @@ router.get('/api/reports/download/:id', auth.loggedOnly, reportsController.downl
 router.post('/api/register', auth.adminOnly, authentication.register);
 router.post('/api/login', authentication.login);
 router.post('/api/logout', authentication.logout);
+// API NOTIFICACIONES
+router.get('/api/getNotifications', auth.verificarSesion, notify.getNotifications);
 
 //API ATENCION
 router.post('/api/addproductcart/:id/:quantity', auth.verificarSesion, productController.addProductCart);
