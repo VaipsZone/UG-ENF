@@ -21,24 +21,25 @@ router.get('/editar/:id', auth.loggedOnly,auth.verificarSesion, productControlle
 router.post('/update/:id', auth.loggedOnly,productController.update);
 
 // RUTAS DE REPORTES
-router.get('/reportes', auth.loggedOnly, (req, res) => {
+router.get('/reportes', auth.loggedOnly, auth.verificarSesion, (req, res) => {
     req.getConnection((err, conn) => {
         if (err) {
             console.error('Connection error:', err);
-            return res.render('reportes', {title: 'Reportes', reports: []});
+            return res.render('reportes', {title: 'Reportes', reports: [], user: req.user});
         }
         conn.query('CALL SHOW_REPORTS()', (queryErr, results) => {
             if (queryErr) {
                 console.error('Query error:', queryErr);
-                return res.render('reportes', {title: 'Reportes', reports: []});
+                return res.render('reportes', {title: 'Reportes', reports: [], user: req.user});
             }
-            res.render('reportes', {title: 'Reportes', reports: results[0] || []});
+            res.render('reportes', {title: 'Reportes', reports: results[0] || [], user: req.user});
         });
     });
 });
 router.post('/api/reports/generate-pdf', auth.loggedOnly, reportsController.generatePDF);
 router.post('/api/reports/generate-excel', auth.loggedOnly, reportsController.generateExcel);
 router.get('/api/reports/download/:id', auth.loggedOnly, reportsController.downloadReport);
+
 
 // Rutas para productos
 
