@@ -295,27 +295,27 @@ controller.generateExcel = async (req, res) => {
                     });
 
                     // Agregar encabezado del reporte
-                    worksheet.mergeCells('A1:H1');
+                    worksheet.mergeCells('A1:I1');
                     const titleCell = worksheet.getCell('A1');
                     titleCell.value = 'INVENTARIO DE PRODUCTOS MÉDICOS';
                     titleCell.font = { size: 16, bold: true, color: { argb: 'FF003366' } };
                     titleCell.alignment = { horizontal: 'center', vertical: 'middle' };
                     titleCell.height = 25;
                     
-                    worksheet.mergeCells('A2:H2');
+                    worksheet.mergeCells('A2:I2');
                     const universityCell = worksheet.getCell('A2');
                     universityCell.value = 'Universidad de Guanajuato';
                     universityCell.font = { size: 12, bold: false };
                     universityCell.alignment = { horizontal: 'center' };
                     
-                    worksheet.mergeCells('A3:H3');
+                    worksheet.mergeCells('A3:I3');
                     const campusCell = worksheet.getCell('A3');
                     campusCell.value = 'Campus Irapuato-Salamanca - DEM';
                     campusCell.font = { size: 12, bold: false };
                     campusCell.alignment = { horizontal: 'center' };
 
                     // Información de fecha
-                    worksheet.mergeCells('A4:H4');
+                    worksheet.mergeCells('A4:I4');
                     const dateCell = worksheet.getCell('A4');
                     dateCell.value = `Fecha de generación: ${formattedDate}`;
                     dateCell.font = { size: 11, bold: false };
@@ -329,6 +329,7 @@ controller.generateExcel = async (req, res) => {
                         'Fecha de Caducidad',
                         'Cantidad',
                         'No. Pastillas',
+                        'Elementos Restantes',
                         'Sede',
                         'Fecha de Registro'
                     ]);
@@ -350,8 +351,9 @@ controller.generateExcel = async (req, res) => {
                     worksheet.getColumn(4).width = 18;
                     worksheet.getColumn(5).width = 10;
                     worksheet.getColumn(6).width = 12;
-                    worksheet.getColumn(7).width = 25;
-                    worksheet.getColumn(8).width = 18;
+                    worksheet.getColumn(7).width = 15;
+                    worksheet.getColumn(8).width = 25;
+                    worksheet.getColumn(9).width = 18;
 
                     // Agregar datos de productos
                     products.forEach((product, index) => {
@@ -370,6 +372,7 @@ controller.generateExcel = async (req, res) => {
                             fechaCaducidad,
                             product.Cantidad || 0,
                             product.No_pastillas || 0,
+                            product.Elementos_res || 0,
                             product.Sede || 'N/A',
                             fechaRegistro
                         ]);
