@@ -1,5 +1,6 @@
 import { Router } from "express";
 import productController from '../controllers/productsController.js';
+import reportsController from '../controllers/reportsController.js';  // Importa el controlador de reportes que contiene la lógica de negocio para reportes
 import {methods as authentication} from '../controllers/authenticationController.js';
 import {methods as auth} from '../middlewares/authorization.js';
 
@@ -18,6 +19,26 @@ router.post('/create', auth.loggedOnly, productController.create);
 router.get('/delete/:id', auth.loggedOnly,productController.delete);
 router.get('/editar/:id', auth.loggedOnly,auth.verificarSesion, productController.edit);
 router.post('/update/:id', auth.loggedOnly,productController.update);
+
+// RUTAS DE REPORTES
+router.get('/reportes', auth.loggedOnly, (req, res) => {
+    req.getConnection((err, conn) => {
+        if (err) {
+            console.error('Connection error:', err);
+            return res.render('reportes', {title: 'Reportes', reports: []});
+        }
+        conn.query('CALL SHOW_REPORTS()', (queryErr, results) => {
+            if (queryErr) {
+                console.error('Query error:', queryErr);
+                return res.render('reportes', {title: 'Reportes', reports: []});
+            }
+            res.render('reportes', {title: 'Reportes', reports: results[0] || []});
+        });
+    });
+});
+router.post('/api/reports/generate-pdf', auth.loggedOnly, reportsController.generatePDF);
+router.post('/api/reports/generate-excel', auth.loggedOnly, reportsController.generateExcel);
+router.get('/api/reports/download/:id', auth.loggedOnly, reportsController.downloadReport);
 
 // Rutas para productos
 
