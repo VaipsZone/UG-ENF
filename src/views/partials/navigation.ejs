@@ -9,7 +9,9 @@
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-
+        <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+            <ul class="navbar-nav me-4" >
+                <li class="nav-item me-5">
                     <a class="nav-link " href="/home">Home</a>
                 </li>
                 <li class="nav-item mx-2">
@@ -17,7 +19,9 @@
                 </li>
                 <li class="nav-item mx-2">
                     <a class="nav-link " href="/atencion">Atención</a>
-
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link " href="/inventario">Administracion</a>
                 </li>
             </ul>
         </div>
@@ -41,7 +45,10 @@
         <div class="dropdown dropstart">
             <button class="btn dropdown-toggle" style="color: white" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                 <img class="rounded-circle"
-
+                     src="/img/Users/<%= user.imgPath ? user.imgPath : 'default-user.webp' %>"
+                     alt="Logo"
+                     width="40"
+                     height="40"
                      style="border-color: #023ead; border-width: 3px; border-style: solid;">
             </button>
             <ul class="dropdown-menu ">
