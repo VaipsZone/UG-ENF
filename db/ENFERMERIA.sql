@@ -18,6 +18,13 @@ CREATE TABLE IF NOT EXISTS USERS(
 	FOREIGN KEY (U_EID) REFERENCES ENFERMERA(EnfermeraID)
 );
 
+drop table TEMP_MEDIC;
+CREATE TABLE TEMP_MEDIC(
+ProductoID INT PRIMARY KEY AUTO_INCREMENT,
+    Sustancia_activa VARCHAR(100),
+	Cantidad_Sum int
+    );
+
 CREATE TABLE IF NOT EXISTS PRODUCTOS_MEDICOS(
     ProductoID INT PRIMARY KEY AUTO_INCREMENT,
     Status int(1) DEFAULT 1 not null check (Status in (0,1,2)),
@@ -26,18 +33,11 @@ CREATE TABLE IF NOT EXISTS PRODUCTOS_MEDICOS(
     Sustancia_activa VARCHAR(100),
     Cantidad INT(10),
     No_pastillas INT(10),
+   	Elementos_res int,
     Sede VARCHAR(30),
     Fecha_caducidad DATE,
     Fecha_registro DATE
 );
-/*  MIGRACION A NUEVA TABLA
-INSERT INTO PRODUCTOS_MEDICOS (ProductoID, Status, Clasificacion, Presentacion, 
-Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad, Fecha_registro) SELECT ProductoID, Status, Clasificacion, Presentacion, 
-Sustancia_activa, Cantidad, No_pastillas, Sede, Fecha_caducidad, Fecha_registro FROM PRODUCTO_MEDICO;
-SELECT * FROM PRODUCTOS_MEDICOS;
-DROP TABLE PRODUCTO_MEDICO_TEMP;
-*/
-
 
 CREATE TABLE IF NOT EXISTS ENFERMERA(
     EnfermeraID INT AUTO_INCREMENT PRIMARY KEY,
@@ -45,52 +45,68 @@ CREATE TABLE IF NOT EXISTS ENFERMERA(
     Apellido_mat VARCHAR(30),
     Nombre VARCHAR(30),
     Telefono VARCHAR(10)
-)
+);
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_spanish_ci;
 
+DROP TABLE PACIENTE;
 CREATE TABLE IF NOT EXISTS PACIENTE(
-    PacienteID INT AUTO_INCREMENT PRIMARY KEY,
-    NUA INT(6),
+    PacienteID INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    NUA INT(6) CHECK (NUA >= 0),
     Nombre VARCHAR(30),
     Apellido_pat VARCHAR (30),
-    Apellido_mat VARCHAR (30),
-    Historia_clinica VARCHAR(80)
-)
+    Apellido_mat VARCHAR (30)
+);
+-- CREAR PACIENTE EXTERNO CON ID SIEMPRE 0
+INSERT INTO PACIENTE (PacienteID,NUA,Nombre,Apellido_pat,Apellido_mat)VALUES(0,000000,"Externo","ApellidoX","ApellidoY");
+UPDATE PACIENTE SET PacienteID = 0 WHERE PacienteID = 1; 
+-- SELECT * FROM PACIENTE;
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_spanish_ci;
 
 CREATE TABLE IF NOT EXISTS RECIBE_ATENCION(
     AtencionID INT AUTO_INCREMENT PRIMARY KEY,
     Diagnostico VARCHAR(60),
-    Tipo_atencion VARCHAR(50),
     Fecha_hora DATETIME,
     EnfermeraID INT,
     PacienteID INT,
     FOREIGN KEY (EnfermeraID) REFERENCES ENFERMERA(EnfermeraID),
     FOREIGN KEY (PacienteID) REFERENCES PACIENTE(PacienteID)
-)
+);
+
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_spanish_ci;
 
+DROP TABLE ATENCION_PRODUCTO;
 CREATE TABLE IF NOT EXISTS ATENCION_PRODUCTO(
     Atencion_productoID INT AUTO_INCREMENT PRIMARY KEY,
     AtencionID INT,
     ProductoID INT,
+    Cantidad INT CHECK (Cantidad >=1),
+    
     FOREIGN KEY (AtencionID) REFERENCES RECIBE_ATENCION(AtencionID),
-    FOREIGN KEY (ProductoID) REFERENCES PRODUCTO_MEDICO(ProductoID)
-)
+    FOREIGN KEY (ProductoID) REFERENCES PRODUCTOS_MEDICOS(ProductoID)
+);
+
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_spanish_ci;
 
 SHOW TABLES;
+
+call SHOW_PRODUCTS();
 
 CREATE USER 'webclient'@'%' IDENTIFIED BY '[PASSWORD]';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`DEL_Product` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`EDIT_PRODUCT` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`INS_PRODUCT` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`SHOW_PRODUCTS` TO 'webclient'@'%';
-GRANT EXECUTE ON PROCEDURE `UG-ENF`.`GET_PRODUCT` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`GET_USER_BY_USERNAME` TO 'webclient'@'%';
 GRANT EXECUTE ON PROCEDURE `UG-ENF`.`GET_PRODUCT` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`BuscarMedicamentos` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`GET_MediCart` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`ADD_MediCart` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`DEL_MediCart` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`ADD_ATENTION` TO 'webclient'@'%';
+GRANT EXECUTE ON PROCEDURE `UG-ENF`.`Reset_Cart` TO 'webclient'@'%';
+
 FLUSH PRIVILEGES;

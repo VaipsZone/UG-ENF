@@ -59,9 +59,10 @@ async function getUserFromToken(req) {
         const cookieOne = req.headers.cookie.split('; ').find(cookie => cookie.startsWith('jwt=')).slice(4);
         //console.log("Cookie: ", cookieOne);
         const decoded = jsonwebtoken.verify(cookieOne, process.env.JWT_SECRET);
+
         //console.log("Decoded: ", decoded);
         // Espera directamente la promesa
-        const userData = await getUserByUsername(req, decoded.user);
+        const userData = await getUserByUsername(req, decoded.username);
         //console.log("Objeto completo:", userData);
         //console.log("Solo el atributo User:", userData.U_User);
         // Devuelve true si existe, false si no
@@ -76,8 +77,40 @@ async function getUserFromToken(req) {
     }
 }
 
+function verificarSesion(req, res, next) {
+    const token = req.cookies?.jwt;
+    if (!token) return res.status(401).json({ error: 'No autenticado' });
+    try {
+        const decoded = jsonwebtoken.verify(token, process.env.JWT_SECRET);
+        req.user = decoded.user;           // disponible en controllers
+        res.locals.user = decoded.user;    // opcional para vistas
+        //console.log(req.user);
+        next();
+    } catch (e) {
+        return res.status(401).json({ error: 'Token inválido o expirado' });
+    }
+};
+function isLogged(req, res, next) {
+    const token = req.cookies?.jwt;
+    if (token) {
+        try {
+            const decoded = jsonwebtoken.verify(token, process.env.JWT_SECRET);
+            // Si el token es válido, redirige a home
+            return res.redirect('/home');
+        } catch (e) {
+            // Token inválido → sigue al siguiente middleware (ej. login)
+            return next();
+        }
+    }
+    // No hay token → sigue al siguiente middleware (ej. login)
+    next();
+}
+
+
 
 export const methods = {
     loggedOnly,
-    adminOnly
+    adminOnly,
+    verificarSesion,
+    isLogged
 }
