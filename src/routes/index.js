@@ -2,6 +2,7 @@ import { Router } from "express";
 import productController from '../controllers/productsController.js';
 import {methods as authentication} from '../controllers/authenticationController.js';
 import {methods as auth} from '../middlewares/authorization.js';
+import {methods as notify} from '../controllers/notificacionesController.js';
 
 
 const router = new Router();
@@ -25,6 +26,8 @@ router.post('/update/:id', auth.loggedOnly,productController.update);
 router.post('/api/register', auth.adminOnly, authentication.register);
 router.post('/api/login', authentication.login);
 router.post('/api/logout', authentication.logout);
+// API NOTIFICACIONES
+router.get('/api/getNotifications', auth.verificarSesion, notify.getNotifications);
 
 //API ATENCION
 router.post('/api/addproductcart/:id/:quantity', auth.verificarSesion, productController.addProductCart);

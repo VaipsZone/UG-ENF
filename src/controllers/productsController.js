@@ -178,6 +178,7 @@ controller.create = (req, res) => {
         req.body.Sustancia,
         Number(req.body.Cantidad),
         Number(req.body.noPastillas),
+        Number(req.body.elementosres),
         req.body.Sede,
         req.body.fechaCaducidad
 
@@ -189,12 +190,13 @@ controller.create = (req, res) => {
             return res.status(500).json({ error: 'DB connection error' });
         }
         //console.log(data);
-        conn.query('CALL INS_PRODUCT( ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
+        conn.query('CALL INS_PRODUCT( ?, ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
             if (err) {
                 console.error('Query error:', err);
                 return res.status(500).json({ error: 'DB query error' });
             }
             res.redirect('/inventario');
+            //console.log(result);
         });
 
     })
@@ -243,6 +245,7 @@ controller.update = (req, res) => {
         req.body.Sustancia,
         Number(req.body.Cantidad),
         Number(req.body.noPastillas),
+        Number(req.body.elementosres),
         req.body.Sede,
         req.body.fechaCaducidad
     ];
@@ -251,7 +254,7 @@ controller.update = (req, res) => {
             console.error('Connection error:', err);
             return res.status(500).json({ error: 'DB connection error' });
         }
-        conn.query('CALL EDIT_PRODUCT( ?, ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
+        conn.query('CALL EDIT_PRODUCT( ?, ?, ?, ?, ?, ?, ?, ?, ? )', data, (err, result) => {
             if (err) {
                 console.error('Query error:', err);
                 return res.status(500).json({ error: 'DB query error' });
