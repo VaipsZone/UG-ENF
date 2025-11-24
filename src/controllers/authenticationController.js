@@ -7,7 +7,7 @@ dotenv.config();
 //const hashedPassword = await bcrypt.hash(pass1, 5);
 //console.log(hashedPassword);
 
-async function login (req, res) {
+async function login(req, res) {
     const user = req.body.username;
     const password = req.body.password;
 
@@ -20,40 +20,61 @@ async function login (req, res) {
             console.error('Connection error:', err);
             return res.status(500).json({ error: 'DB connection error' });
         }
+
         const sql = 'CALL GET_USER_BY_USERNAME(?)';
-        // Marcamos el callback como async
-        conn.query(sql, [user], async (err, result) => {
+        console.log("Usuario recibido:", user);
+
+        conn.query(sql, [user], async (err, result) => {   // <-- aquí la corrección
             if (err) {
                 console.error('Query error:', err);
                 return res.status(500).json({ error: 'DB query error [TIMEOUT]' });
             }
-            const userData = result[0][0];
-            console.log(userData);
-            if (!userData) {
-                return res.status(400).json({ error: 'Credenciales inválidas.' });
-            }
-            // Aquí sí puedes usar await
+
+            const userData = result?.[0]?.[0];
+            if (!userData) return res.status(400).json({ error: 'Credenciales inválidas.' });
+
             const passwordMatch = await bcrypt.compare(password, userData.U_Password);
-            console.log(passwordMatch);
-            if (!passwordMatch) {
-                return res.status(400).json({ error: 'Credenciales inválidas.' });
-            }
-            ///return res.status(200).json({ message: 'Login exitoso', user: userData.U_User });
-            const usernameT= userData.U_User
-            const token = jsonwebtoken.sign(
-                { user: usernameT},
-                process.env.JWT_SECRET,
-                { expiresIn: process.env.JWT_EXPIRATION });
-            const cookieConfig = {
-                expires: new Date(Date.now() + process.env.JWT_COOKIE_EXPIRES * 24 * 60 * 60 * 1000),
-                path: '/'
+            if (!passwordMatch) return res.status(400).json({ error: 'Credenciales inválidas.' });
+
+            const userPayload = {
+                id: userData.U_ID,
+                username: userData.U_User,
+                E_Id: userData.U_EID,
+                imgPath: userData.U_ImgPath,
+                firstName: userData.Nombre,
+                lastNameP: userData.Apellido_pat,
+                lastNameM: userData.Apellido_mat,
+                phone: userData.Telefono
             };
-            res.cookie("jwt", token, cookieConfig);
-            return res.send({status: 200, message: 'Login correcto', redirect: '/home'});
+
+            const token = jsonwebtoken.sign(
+                { user: userPayload },
+                process.env.JWT_SECRET,
+                { expiresIn: process.env.JWT_EXPIRATION || '1d' }
+            );
+
+            const cookieConfig = {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === 'production',
+                sameSite: 'lax',
+                path: '/',
+                maxAge: Number(process.env.JWT_COOKIE_EXPIRES_DAYS || 7) * 24 * 60 * 60 * 1000
+            };
+
+            res.cookie('jwt', token, cookieConfig);
+            return res.status(200).json({ message: 'Login correcto', redirect: '/home' });
         });
     });
 }
 
+
+function logout(req, res) {
+    req.session.destroy(err => {
+        if (err) return res.status(500).json({ error: 'Error al cerrar sesión' });
+        res.clearCookie('jwt'); // borra cookie en servidor
+        res.json({ ok: true, redirect: '/login' });
+    });
+};
 
 async function register (req, res) {
     console.log(req.body);
@@ -88,5 +109,6 @@ async function register (req, res) {
 
 export const methods = {
     login,
-    register
+    register,
+    logout
 };
