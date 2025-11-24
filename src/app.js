@@ -46,7 +46,7 @@ app.use(myConnection(mysql, {
 }, 'single'));
 
 //==========================================
-app.use(morgan('dev'));
+//app.use(morgan('dev'));
 app.use(flash());
 app.use((req, res, next) => {
     if (!req.session.carrito) req.session.carrito = [];
