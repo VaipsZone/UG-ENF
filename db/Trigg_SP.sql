@@ -1,4 +1,5 @@
 DELIMITER //
+DROP TRIGGER T_Fecha_Atencion;
 CREATE TRIGGER T_Fecha_Atencion
     BEFORE INSERT ON `RECIBE_ATENCION`
     FOR EACH ROW
@@ -52,7 +53,7 @@ END;
 START TRANSACTION;
 
 INSERT INTO PRODUCTOS_MEDICOS (Clasificacion, Presentacion, Sustancia_activa, Cantidad, No_pastillas, Elementos_res,Sede, Fecha_caducidad)
-VALUES (N_Clasificacion, N_Presentacion,N_Sustancia,N_Cantidad,N_Pastillas,N_Sede,N_Elementos,N_FechaCad);
+VALUES (N_Clasificacion, N_Presentacion,N_Sustancia,N_Cantidad,N_Pastillas,N_Elementos,N_Sede,N_FechaCad);
 COMMIT;
 SELECT 'Producto insertado correctamente.' AS message;
 END;
@@ -141,8 +142,8 @@ START TRANSACTION;
 IF (v_count = 1) THEN
 SELECT Status INTO v_status FROM PRODUCTOS_MEDICOS WHERE ProductoID = N_ProductoID;
 IF (v_status = 1) THEN
-UPDATE PRODUCTOS_MEDICOS SET Nombre = N_Nombre,
-                           Clasificacion = N_Clasificacion,
+UPDATE PRODUCTOS_MEDICOS SET
+							Clasificacion = N_Clasificacion,
                            Presentacion = N_Presentacion,
                            Sustancia_activa = N_Sustancia,
                            Cantidad = N_Cantidad,
@@ -188,4 +189,4 @@ SELECT "No existe el producto en la Base de datos." as message;
 END IF;
 END;
 
-CALL GET_PRODUCT(2);
+##CALL GET_PRODUCT(2);

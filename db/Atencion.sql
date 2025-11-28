@@ -24,7 +24,7 @@ DELIMITER ;
 
 #SELECT * FROM TEMP_MEDIC;
 #SELECT * FROM PRODUCTOS_MEDICOS;
-
+DROP PROCEDURE IF EXISTS ADD_MediCart;
 CREATE PROCEDURE ADD_MediCart(
 	IN N_ProductoID INT,
 	IN N_CantidadSolicitada INT
@@ -37,7 +37,7 @@ BEGIN
 	DECLARE EXIT HANDLER FOR SQLEXCEPTION
 	BEGIN
 		ROLLBACK;
-		SELECT 'Error al procesar TEMP_MEDIC' AS message;
+		SELECT 'Error al procesar TEMP_MEDIC' AS message, "false" as code;
 	END;
 	START TRANSACTION;
 
@@ -79,11 +79,11 @@ BEGIN
 			VALUES (N_ProductoID, v_sustancia, N_CantidadSolicitada);
 		END IF;
 
-		SELECT CONCAT('Producto actualizado. Cantidad total en carrito: ', v_nueva_cantidad) AS message;
+		SELECT CONCAT('Producto actualizado. Cantidad total en carrito: ', v_nueva_cantidad) AS message, "true" as code;
 		COMMIT;
 
 	ELSE
-		SELECT CONCAT('No hay suficientes elementos. Disponibles: ', v_existencia_total, ', solicitados: ', v_nueva_cantidad) AS message;
+		SELECT CONCAT('No hay suficientes elementos. Disponibles: ', v_existencia_total, ', solicitados: ', v_nueva_cantidad) AS message, "false" as code;
 		ROLLBACK;
 	END IF;
 END
@@ -138,7 +138,7 @@ DELIMITER //
 
 DROP PROCEDURE IF EXISTS ADD_ATENTION;
 
-CREATE PROCEDURE ADD_ATENTION(
+CREATE PROCEDURE IF NOT EXISTS ADD_ATENTION(
     IN N_EnfID INT,
     IN N_Diagnostico VARCHAR(60),
     IN N_P_NUA INT,
@@ -147,16 +147,18 @@ CREATE PROCEDURE ADD_ATENTION(
     IN N_P_ApeM VARCHAR(30)
 )
 BEGIN
-    -- Variables
+    -- Variables generales
     DECLARE PacienteID_N INT;
     DECLARE AtencionID_N INT;
 
+    -- Variables del cursor
     DECLARE done INT DEFAULT FALSE;
     DECLARE v_ProductoID INT;
-    DECLARE v_CantidadSum INT;
-    DECLARE v_Cantidad INT;
-    DECLARE v_NoPastillas INT;
-    DECLARE v_ElementosRes INT;
+    DECLARE v_CantidadSum INT;      -- Cantidad a dispensar (se modifica)
+    DECLARE v_CantidadOriginal INT; -- Cantidad real a insertar
+    DECLARE v_Cantidad INT;         -- Cajas completas
+    DECLARE v_NoPastillas INT;      -- Cantidad por caja
+    DECLARE v_ElementosRes INT;     -- Resto de caja abierta
 
     -- Cursor
     DECLARE cur CURSOR FOR
@@ -164,42 +166,40 @@ BEGIN
 
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
 
-    -- Handler de errores
+    -- Handler general
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
-        SELECT 'Error al procesar realizar atención' AS message, "false" AS code;
+        SELECT 'Error al procesar atención' AS message, "false" AS code;
     END;
 
     START TRANSACTION;
 
-    -- ==== BLOQUE DE PACIENTE =======================
+    -- ========== PACIENTE =====================
     IF N_P_NUA > 0 THEN
         SELECT PacienteID INTO PacienteID_N
-        FROM PACIENTE AS P
-        WHERE P.NUA = N_P_NUA
-        LIMIT 1;
+        FROM PACIENTE
+        WHERE NUA = N_P_NUA LIMIT 1;
 
-        IF (PacienteID_N IS NULL) THEN
+        IF PacienteID_N IS NULL THEN
             INSERT INTO PACIENTE (NUA, Nombre, Apellido_pat, Apellido_mat)
             VALUES (N_P_NUA, N_P_Nombre, N_P_ApeP, N_P_ApeM);
 
             SELECT PacienteID INTO PacienteID_N
-            FROM PACIENTE AS P
-            WHERE P.NUA = N_P_NUA
-            LIMIT 1;
+            FROM PACIENTE
+            WHERE NUA = N_P_NUA LIMIT 1;
         END IF;
     ELSE
         SET PacienteID_N = 0;
     END IF;
 
-    -- ==== BLOQUE DE AGREGAR ATENCION ================
+    -- ========== CREAR ATENCION ==================
     INSERT INTO RECIBE_ATENCION (Diagnostico, Fecha_hora, EnfermeraID, PacienteID)
     VALUES (N_Diagnostico, NOW(), N_EnfID, PacienteID_N);
 
     SET AtencionID_N = LAST_INSERT_ID();
 
-    -- ==== BLOQUE DE INVENTARIO Y ATENCION_PRODUCTO ====
+    -- ========== INVENTARIO ======================
     OPEN cur;
 
     read_loop: LOOP
@@ -208,54 +208,83 @@ BEGIN
             LEAVE read_loop;
         END IF;
 
-        -- Obtener datos del producto
+        SET v_CantidadOriginal = v_CantidadSum;
+
         SELECT Cantidad, No_pastillas, Elementos_res
         INTO v_Cantidad, v_NoPastillas, v_ElementosRes
         FROM PRODUCTOS_MEDICOS
         WHERE ProductoID = v_ProductoID;
 
-        -- Validar disponibilidad total
+        -- Verificar inventario total
         IF v_CantidadSum > (v_Cantidad * v_NoPastillas + v_ElementosRes) THEN
             ROLLBACK;
-            SELECT CONCAT('Inventario insuficiente para ProductoID: ', v_ProductoID) AS message, "false" AS code;
+            SELECT CONCAT('Inventario insuficiente para ProductoID: ', v_ProductoID) AS message,
+                   "false" AS code;
             LEAVE read_loop;
         END IF;
 
-        -- Simular apertura de cajas si es necesario
-        WHILE v_CantidadSum > v_ElementosRes DO
-            IF v_Cantidad >= 1 THEN
+        -- Si la caja está cerrada
+        IF v_ElementosRes = 0 THEN
+            IF v_Cantidad > 0 THEN
                 SET v_Cantidad = v_Cantidad - 1;
-                SET v_CantidadSum = v_CantidadSum - v_ElementosRes;
                 SET v_ElementosRes = v_NoPastillas;
             ELSE
                 ROLLBACK;
-                SELECT CONCAT('No hay cajas disponibles para ProductoID: ', v_ProductoID) AS message, "false" AS code;
+                SELECT CONCAT('No hay cajas disponibles para ProductoID: ', v_ProductoID) AS message,
+                       "false" AS code;
                 LEAVE read_loop;
             END IF;
+        END IF;
+
+        -- Consumo de unidades
+        WHILE v_CantidadSum > 0 DO
+
+            IF v_CantidadSum <= v_ElementosRes THEN
+                SET v_ElementosRes = v_ElementosRes - v_CantidadSum;
+                SET v_CantidadSum = 0;
+
+            ELSE
+                SET v_CantidadSum = v_CantidadSum - v_ElementosRes;
+                SET v_ElementosRes = 0;
+
+                IF v_Cantidad > 0 THEN
+                    SET v_Cantidad = v_Cantidad - 1;
+                    SET v_ElementosRes = v_NoPastillas;
+                ELSE
+                    ROLLBACK;
+                    SELECT CONCAT('No hay suficientes cajas para ProductoID: ', v_ProductoID) AS message,
+                           "false" AS code;
+                    LEAVE read_loop;
+                END IF;
+
+            END IF;
+
         END WHILE;
 
-        -- Descontar lo que queda
-        SET v_ElementosRes = v_ElementosRes - v_CantidadSum;
-
-        -- Actualizar inventario
+        -- Actualizar inventario final
         UPDATE PRODUCTOS_MEDICOS
         SET Cantidad = v_Cantidad,
             Elementos_res = v_ElementosRes
         WHERE ProductoID = v_ProductoID;
 
-        -- Insertar en ATENCION_PRODUCTO
+        -- Insertar relación de atención-producto
         INSERT INTO ATENCION_PRODUCTO (AtencionID, ProductoID, Cantidad)
-        VALUES (AtencionID_N, v_ProductoID, v_CantidadSum);
+        VALUES (AtencionID_N, v_ProductoID, v_CantidadOriginal);
+
     END LOOP;
 
     CLOSE cur;
 
-    -- Vaciar carrito temporal
+    -- Limpiar carrito
     TRUNCATE TABLE TEMP_MEDIC;
 
     COMMIT;
+
     SELECT 'Atención registrada correctamente' AS message, "true" AS code;
-END //
+
+END;
+
+ //
 
 DELIMITER ;
 

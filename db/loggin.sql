@@ -39,9 +39,6 @@ BEGIN
 END//
 DELIMITER ;
 
-SELECT * FROM ENFERMERA;
-
-/*
  * INSERTARE UNA ENFERMERA TEMPORAL XD
  * */
 ## SP para obtener usuario con su info
@@ -62,5 +59,3 @@ CREATE PROCEDURE IF NOT EXISTS GET_USER_BY_USERNAME(N_Username varchar(30))BEGIN
  	ENFERMERA AS E WHERE (US.U_EID = E.EnfermeraID) AND (US.U_User = N_Username);
 END//	
 DELIMITER ;
-
-CALL GET_USER_BY_USERNAME ("Isabella02");
