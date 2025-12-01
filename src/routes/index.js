@@ -4,6 +4,7 @@ import reportsController from '../controllers/reportsController.js';  // Importa
 import {methods as authentication} from '../controllers/authenticationController.js';
 import {methods as auth} from '../middlewares/authorization.js';
 import {methods as notify} from '../controllers/notificacionesController.js';
+import pacientController from "../controllers/pacientController.js";
 
 
 const router = new Router();
@@ -13,6 +14,7 @@ router.get('/login', auth.isLogged,(req, res) => res.render('login',{title: 'Log
 router.get('/home',auth.loggedOnly, auth.verificarSesion,(req, res) => res.render('index', {title: 'Pagina de Inicio', user: req.user} ));
 router.get('/about',auth.loggedOnly, (req, res) => res.render('about', {title: 'About Page'}));
 router.get('/atencion',auth.loggedOnly, auth.verificarSesion, (req, res) => res.render('atention'));
+router.get('/pacientes', auth.loggedOnly, auth.verificarSesion,(req, res) => res.render('pacientes'));
 // RUTAS DEL CRUD
 //router.get('/editar', (req,res) => res.render('editar', {title: 'Editar medicamento'}));
 router.get('/inventario', auth.loggedOnly, auth.verificarSesion , productController.list);
@@ -59,4 +61,7 @@ router.get('/api/search', auth.verificarSesion, productController.search);
 router.get('/api/getCart', auth.verificarSesion, productController.getCart);
 router.post('/api/resetCart', auth.verificarSesion, productController.resetProductsCart);
 router.post('/api/finalizar-atencion', auth.verificarSesion, productController.finalizarAtencion);
+
+//API PACIENTES
+router.get('/api/getPacients', auth.verificarSesion, pacientController.getPacients);
 export default router;
