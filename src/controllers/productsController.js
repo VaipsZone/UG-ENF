@@ -12,6 +12,19 @@ controller.list = (req, res) => {
         });
     });
 };
+
+controller.listSufficient = (req, res) => {
+    req.getConnection((err, conn) => {
+        conn.query('CALL SHOW_PRODUCTS_SUFFICIENT()', (queryErr, products) => {
+        if (err) {
+            console.error('Connection error:', err);
+            return res.status(500).json({ error: 'DB connection error' });
+        }
+        //console.log(products);
+        res.render('inventario', { products : products[0], user : req.user });
+        });
+    });
+};
 // API - ATENCION MEDICA
 controller.search = (req, res) => {
     const { q } = req.query; // usa un nombre claro para el parámetro
