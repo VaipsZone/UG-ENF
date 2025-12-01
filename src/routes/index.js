@@ -18,7 +18,7 @@ router.get('/pacientes', auth.loggedOnly, auth.verificarSesion,(req, res) => res
 // RUTAS DEL CRUD
 //router.get('/editar', (req,res) => res.render('editar', {title: 'Editar medicamento'}));
 router.get('/inventario', auth.loggedOnly, auth.verificarSesion , productController.list);
-//router.get('/inventario/suficiente', auth.loggedOnly, auth.verificarSesion , productController.listSufficient);
+router.get('/inventario/suficiente', auth.loggedOnly, auth.verificarSesion , productController.listSufficient);
 router.post('/create', auth.loggedOnly, productController.create);
 router.get('/delete/:id', auth.loggedOnly,productController.delete);
 router.get('/editar/:id', auth.loggedOnly,auth.verificarSesion, productController.edit);

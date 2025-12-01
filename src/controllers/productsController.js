@@ -12,7 +12,7 @@ controller.list = (req, res) => {
         });
     });
 };
-
+// existencia suficiente de productos
 controller.listSufficient = (req, res) => {
     req.getConnection((err, conn) => {
         conn.query('CALL SHOW_PRODUCTS_SUFFICIENT()', (queryErr, products) => {
