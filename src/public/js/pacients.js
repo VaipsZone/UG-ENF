@@ -15,7 +15,7 @@ async function cargarTablaPacientes() {
                 <td class="text-center">${pacient.NUA}</td>
                 <td class="text-center">${pacient.Nombre}</td>
                 <td class="text-center">${pacient.Apellido_pat}</td>
-                <td class="text-center">${pacient.Apellido_pat}</td>
+                <td class="text-center">${pacient.Apellido_mat}</td>
             `;
             tbody.appendChild(tr);
         });
