@@ -8,7 +8,9 @@ controller.list = (req, res) => {
             return res.status(500).json({ error: 'DB connection error' });
         }
         //console.log(products);
-        res.render('inventario', { products : products[0], user : req.user });
+        const medicamentos = products[0] || [];
+        //console.log(medicamentos);
+        res.json(medicamentos);
         });
     });
 };

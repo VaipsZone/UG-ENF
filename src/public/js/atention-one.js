@@ -93,13 +93,7 @@ document.getElementById('buscarMedicamento').addEventListener('input', async (e)
             option.dataset.nombre = med.Nombre;
 
             // Colorear según caducidad
-            if (diffMeses > 11) {
-                option.textContent = `🟢[${visualDate}] | ${med.Sustancia_activa} (${med.Presentacion})`;
-            } else if (diffMeses >= 1) {
-                option.textContent = `🟡[${visualDate}] ${med.Sustancia_activa} (${med.Presentacion})`;
-            } else {
-                option.textContent = `🔴[${visualDate}] ${med.Sustancia_activa} (${med.Presentacion})`;
-            }
+
 
             option.addEventListener('click', () => {
                 medicamentoSeleccionado = med;

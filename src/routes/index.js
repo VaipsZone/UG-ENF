@@ -16,9 +16,7 @@ router.get('/about',auth.loggedOnly, (req, res) => res.render('about', {title: '
 router.get('/atencion',auth.loggedOnly, auth.verificarSesion, (req, res) => res.render('atention'));
 router.get('/pacientes', auth.loggedOnly, auth.verificarSesion,(req, res) => res.render('pacientes'));
 // RUTAS DEL CRUD
-//router.get('/editar', (req,res) => res.render('editar', {title: 'Editar medicamento'}));
-router.get('/inventario', auth.loggedOnly, auth.verificarSesion , productController.list);
-router.get('/inventario/suficiente', auth.loggedOnly, auth.verificarSesion , productController.listSufficient);
+router.get('/inventario', auth.loggedOnly, auth.verificarSesion , (req, res) => res.render('inventario', {title: 'Inventario', user: req.user}));
 router.post('/create', auth.loggedOnly, productController.create);
 router.get('/delete/:id', auth.loggedOnly,productController.delete);
 router.get('/editar/:id', auth.loggedOnly,auth.verificarSesion, productController.edit);
@@ -47,6 +45,8 @@ router.get('/api/reports/download/:id', auth.loggedOnly, reportsController.downl
 
 // Rutas para productos
 
+// API MEDICAMENTOS
+router.get('/api/getInventory', auth.verificarSesion, productController.list);
 //API
 router.post('/api/register', auth.adminOnly, authentication.register);
 router.post('/api/login', authentication.login);
